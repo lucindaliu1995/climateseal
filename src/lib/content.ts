@@ -1,5 +1,6 @@
 import articlesData from '@/data/articles.json';
 import { cbamExpansionArticle } from '@/data/cbam-expansion-2026';
+import { empcoGreenClaimsArticle } from '@/data/empco-2026-eu-green-claims';
 import { listManagedArticles } from '@/lib/article-admin-store';
 import { listManagedWhitepapers } from '@/lib/whitepaper-admin-store';
 
@@ -95,7 +96,10 @@ function hasSubstantiveChineseText(value: string): boolean {
 
 export function getAllArticles(): ArticleItem[] {
   const baseArticles = ((articlesData as { articles?: ArticleItem[] }).articles || []).slice();
-  const editorialArticles = [cbamExpansionArticle as ArticleItem];
+  const editorialArticles = [
+    empcoGreenClaimsArticle as ArticleItem,
+    cbamExpansionArticle as ArticleItem,
+  ];
   const managedArticles = listManagedArticles()
     .filter((article) => article.published)
     .map<ArticleItem>((article) => ({
