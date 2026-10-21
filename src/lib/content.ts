@@ -1,6 +1,7 @@
 import articlesData from '@/data/articles.json';
 import { cbamExpansionArticle } from '@/data/cbam-expansion-2026';
 import { empcoGreenClaimsArticle } from '@/data/empco-2026-eu-green-claims';
+import { fiveTanDenimRecycling } from '@/data/5tan-denim-recycling';
 import { listManagedArticles } from '@/lib/article-admin-store';
 import { listManagedWhitepapers } from '@/lib/whitepaper-admin-store';
 
@@ -99,6 +100,7 @@ export function getAllArticles(): ArticleItem[] {
   const editorialArticles = [
     empcoGreenClaimsArticle as ArticleItem,
     cbamExpansionArticle as ArticleItem,
+    fiveTanDenimRecycling as ArticleItem,
   ];
   const managedArticles = listManagedArticles()
     .filter((article) => article.published)

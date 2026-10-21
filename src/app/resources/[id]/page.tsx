@@ -49,7 +49,7 @@ function removeDuplicatedArticleHeading(content: string, title: string): string 
 
   const headingPattern = new RegExp(`^#\\s+${normalizedTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\n+`, 'i');
 
-  return content.replace(headingPattern, '');
+  return content.trimStart().replace(headingPattern, '');
 }
 
 function getArticleCategoryLabel(article: ArticleItem, language: Language): string {
